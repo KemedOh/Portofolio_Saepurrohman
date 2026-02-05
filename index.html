@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saepurrohman | Marketing Enthusiast</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
+    <style>
+        /* Custom CSS untuk animasi dan efek tambahan */
+        :root {
+            --primary-color: #3b82f6;
+            --secondary-color: #1e40af;
+            --accent-color: #f59e0b;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Animasi fade in */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Efek gradient teks */
+        .gradient-text {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 5px;
+        }
+
+        /* Efek hover untuk kartu */
+        .hover-card {
+            transition: all 0.3s ease;
+        }
+
+        .hover-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Timeline style */
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -8px;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 0 3px var(--primary-color);
+        }
+
+        /* Overlay untuk modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Animasi untuk hamburger menu */
+        .hamburger-line {
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active .hamburger-line:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .hamburger.active .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active .hamburger-line:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* Skill badge styling */
+        .skill-badge {
+            transition: all 0.3s ease;
+        }
+
+        .skill-badge:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+    <!-- Navbar -->
+    <nav id="navbar"
+        class="fixed top-0 left-0 w-full bg-white/90 backdrop-blur-sm shadow-sm z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <a href="#home" class="text-2xl font-bold gradient-text">Saepurrohman</a>
+
+                <!-- Menu Desktop -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home"
+                        class="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-300">Home</a>
+                    <a href="#about"
+                        class="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-300">About</a>
+                    <a href="#experience"
+                        class="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-300">Experience</a>
+                    <a href="#certificates"
+                        class="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-300">Certificates</a>
+                    <a href="#portfolio"
+                        class="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-300">Portfolio</a>
+                    <a href="#contact"
+                        class="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-300">Contact</a>
+                </div>
+
+                <!-- Hamburger Menu (Mobile) -->
+                <div class="md:hidden">
+                    <button id="hamburger-btn" class="hamburger focus:outline-none">
+                        <div class="hamburger-line w-6 h-0.5 bg-gray-800 mb-1.5"></div>
+                        <div class="hamburger-line w-6 h-0.5 bg-gray-800 mb-1.5"></div>
+                        <div class="hamburger-line w-6 h-0.5 bg-gray-800"></div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Menu Mobile -->
+            <div id="mobile-menu" class="md:hidden hidden bg-white shadow-lg rounded-lg mt-2 py-4 px-4">
+                <div class="flex flex-col space-y-4">
+                    <a href="#home"
+                        class="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-300">Home</a>
+                    <a href="#about"
+                        class="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-300">About</a>
+                    <a href="#experience"
+                        class="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-300">Experience</a>
+                    <a href="#certificates"
+                        class="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-300">Certificates</a>
+                    <a href="#portfolio"
+                        class="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-300">Portfolio</a>
+                    <a href="#contact"
+                        class="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-300">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-24 pb-16 md:pt-32 md:pb-24 bg-gradient-to-r from-blue-50 to-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 fade-in">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
+                        <span class="gradient-text">Saepurrohman</span>
+                    </h1>
+                    <h2 class="text-xl md:text-2xl text-gray-600 mb-6">Marketing Enthusiast | Manajemen Pemasaran</h2>
+                    <p class="text-gray-700 mb-8 max-w-lg">
+                        Mahasiswa Manajemen Pemasaran dengan pengalaman di bidang CRM, content writing, dan digital
+                        marketing. Passionate dalam mengembangkan strategi pemasaran yang kreatif dan efektif.
+                    </p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-6">
+                        <a href="#contact"
+                            class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 text-center">
+                            <i class="fas fa-envelope mr-2"></i> Hubungi Saya
+                        </a>
+                        <a href="assets/cv/CV.pdf" download
+                            class="bg-white hover:bg-gray-100 text-blue-600 font-medium py-3 px-6 rounded-lg border border-blue-600 shadow-md hover:shadow-lg transition-all duration-300 text-center">
+                            <i class="fas fa-download mr-2"></i> Download CV
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center fade-in">
+                    <div class="relative">
+                        <div
+                            class="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden shadow-2xl border-4 border-white">
+                            <img src="assets/img/profil.jpeg" alt="Saepurrohman" class="w-full h-full object-cover">
+                        </div>
+                        <div
+                            class="absolute -bottom-4 -right-4 bg-yellow-500 text-white py-2 px-4 rounded-lg shadow-lg">
+                            <span class="font-bold">Digital Marketing</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">About Me</h2>
+                <div class="w-20 h-1 bg-blue-600 mx-auto"></div>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center fade-in">
+                <div class="md:w-1/3 mb-8 md:mb-0">
+                    <div class="bg-gradient-to-br from-blue-100 to-blue-50 p-6 rounded-xl shadow-lg">
+                        <h3 class="text-xl font-bold mb-4 text-blue-800">Profil</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center">
+                                <i class="fas fa-user-graduate text-blue-600 mr-3"></i>
+                                <div>
+                                    <p class="font-medium">Mahasiswa</p>
+                                    <p class="text-gray-600">Manajemen Pemasaran</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-map-marker-alt text-blue-600 mr-3"></i>
+                                <div>
+                                    <p class="font-medium">Alamat</p>
+                                    <p class="text-gray-600">Kp. Sangali RT/RW 006/002 Desa Pasirsalam, Kec. Mangunreja
+                                        Kab. Tasikmalaya Prov Provinsi Jawa Barat,
+                                        46462</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-star text-blue-600 mr-3"></i>
+                                <div>
+                                    <p class="font-medium">Spesialisasi</p>
+                                    <p class="text-gray-600">Digital Marketing & Content</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Skills Section -->
+                    <div class="mt-8">
+                        <h4 class="text-lg font-bold mb-4 text-gray-800">Skills</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="skill-badge bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Digital
+                                Marketing</span>
+                            <span class="skill-badge bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Content
+                                Writing</span>
+                            <span class="skill-badge bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">CRM
+                                Management</span>
+                            <span class="skill-badge bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Social
+                                Media</span>
+                            <span class="skill-badge bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Video
+                                Production</span>
+                            <span class="skill-badge bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Customer
+                                Service</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:w-2/3 md:pl-12">
+                    <h3 class="text-2xl font-bold mb-6 text-gray-800">Latar Belakang & Minat</h3>
+                    <p class="text-gray-700 mb-4">
+                        Saya adalah mahasiswa Manajemen Pemasaran dengan pengalaman praktis di bidang CRM, content
+                        writing, dan administrasi pemasaran. Saya memiliki kemampuan dalam mengelola hubungan pelanggan,
+                        menulis konten yang engaging, dan mengembangkan strategi pemasaran digital.
+                    </p>
+                    <p class="text-gray-700 mb-6">
+                        Dengan pengalaman di berbagai posisi mulai dari Admin CRM hingga Penulis Artikel, saya telah
+                        mengembangkan kemampuan komunikasi yang kuat, kreativitas dalam menulis, dan pemahaman mendalam
+                        tentang kebutuhan pelanggan.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-users text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">CRM Management</h4>
+                                <p class="text-sm text-gray-600">Hubungan pelanggan & data</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-pen-fancy text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Content Writing</h4>
+                                <p class="text-sm text-gray-600">Artikel, berita, konten</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-bullhorn text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Digital Marketing</h4>
+                                <p class="text-sm text-gray-600">Strategi pemasaran digital</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-video text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Video Production</h4>
+                                <p class="text-sm text-gray-600">MC & konten video</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section - UPDATED -->
+    <section id="experience" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Pengalaman Kerja</h2>
+                <div class="w-20 h-1 bg-blue-600 mx-auto"></div>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Pengalaman profesional di bidang CRM, content writing,
+                    dan administrasi pemasaran</p>
+            </div>
+
+            <!-- Timeline Experience -->
+            <div class="max-w-4xl mx-auto">
+                <!-- Experience 1 - Current -->
+                <div class="mb-12 fade-in">
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden hover-card">
+                        <div class="md:flex">
+                            <div
+                                class="md:w-1/3 bg-gradient-to-r from-blue-600 to-blue-800 p-6 text-white flex flex-col justify-center">
+                                <div class="mb-4">
+                                    <div class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center mb-3">
+                                        <i class="fas fa-headset text-xl"></i>
+                                    </div>
+                                    <h3 class="text-2xl font-bold">Admin CRM</h3>
+                                    <p class="text-blue-100">PT. Kita Kita Global Corp</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm"><i class="fas fa-calendar-alt mr-2"></i> 2025 - Sekarang</p>
+                                    <p class="text-sm mt-2"><i class="fas fa-map-marker-alt mr-2"></i> Remote/On-site
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="md:w-2/3 p-6 md:p-8">
+                                <h4 class="text-xl font-bold mb-4 text-gray-800">Tanggung Jawab Utama:</h4>
+                                <ul class="space-y-3 text-gray-700">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-blue-600 mr-2 mt-1"></i>
+                                        <span>Mengelola data nomor WhatsApp konsumen dan calon konsumen</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-blue-600 mr-2 mt-1"></i>
+                                        <span>Menghubungi data nomor WhatsApp secara manual dan blast</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-blue-600 mr-2 mt-1"></i>
+                                        <span>Mengelola grup WhatsApp yang sudah dibagikan oleh Leader</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-blue-600 mr-2 mt-1"></i>
+                                        <span>Maintenance konsumen dan menjaga hubungan baik</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-blue-600 mr-2 mt-1"></i>
+                                        <span>Memilah konsumen ke beberapa kategori yang sudah ditentukan</span>
+                                    </li>
+                                </ul>
+
+                                <div class="mt-8 pt-6 border-t border-gray-200">
+                                    <h5 class="font-bold mb-3 text-gray-800">Skill yang Dikembangkan:</h5>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Customer
+                                            Relationship</span>
+                                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Data
+                                            Management</span>
+                                        <span
+                                            class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Communication</span>
+                                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">WhatsApp
+                                            Business</span>
+                                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Customer
+                                            Segmentation</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience 2 -->
+                <div class="fade-in">
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden hover-card">
+                        <div class="md:flex">
+                            <div
+                                class="md:w-1/3 bg-gradient-to-r from-green-600 to-green-800 p-6 text-white flex flex-col justify-center">
+                                <div class="mb-4">
+                                    <div class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center mb-3">
+                                        <i class="fas fa-newspaper text-xl"></i>
+                                    </div>
+                                    <h3 class="text-2xl font-bold">Penulis & Staff Admin</h3>
+                                    <p class="text-green-100">PT Berkah Pikiran Rakyat</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm"><i class="fas fa-calendar-alt mr-2"></i> 2024 - 2025</p>
+                                    <p class="text-sm mt-2"><i class="fas fa-map-marker-alt mr-2"></i> Bandung,
+                                        Indonesia</p>
+                                </div>
+                            </div>
+                            <div class="md:w-2/3 p-6 md:p-8">
+                                <h4 class="text-xl font-bold mb-4 text-gray-800">Penulis Artikel, Berita, dan Staff
+                                    Admin Iklan</h4>
+                                <ul class="space-y-3 text-gray-700">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-600 mr-2 mt-1"></i>
+                                        <span>Menulis artikel seputar tempat pariwisata, game, dan teknologi</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-600 mr-2 mt-1"></i>
+                                        <span>Menulis berita koran harian untuk publikasi media cetak dan digital</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-600 mr-2 mt-1"></i>
+                                        <span>MC konten video YouTube untuk channel perusahaan</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-600 mr-2 mt-1"></i>
+                                        <span>Meliput berita/event tertentu ke lapangan</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-600 mr-2 mt-1"></i>
+                                        <span>Mengelola administrasi iklan dan konten pemasaran</span>
+                                    </li>
+                                </ul>
+
+                                <div class="mt-8 pt-6 border-t border-gray-200">
+                                    <h5 class="font-bold mb-3 text-gray-800">Skill yang Dikembangkan:</h5>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">Content
+                                            Writing</span>
+                                        <span
+                                            class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">Journalism</span>
+                                        <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">Video
+                                            Production</span>
+                                        <span
+                                            class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">Advertising</span>
+                                        <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">Event
+                                            Coverage</span>
+                                        <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">SEO
+                                            Writing</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificates Section -->
+    <section id="certificates" class="py-16 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Sertifikat & Pelatihan</h2>
+                <div class="w-20 h-1 bg-blue-600 mx-auto"></div>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Sertifikat dan pelatihan yang saya ikuti untuk
+                    pengembangan
+                    diri di bidang pemasaran dan soft skills</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Certificate 1 -->
+                <div class="fade-in hover-card">
+                    <div class="bg-gray-100 rounded-xl shadow-md overflow-hidden h-full">
+                        <div class="h-48 bg-gradient-to-r from-blue-500 to-blue-700 flex items-center justify-center">
+                            <img src="assets/img/ser1_page-0001.jpg" alt="Interpersonal & Intrapersonal Communications"
+                                class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 text-gray-800">Interpersonal & Intrapersonal
+                                Communications
+                            </h3>
+                            <p class="text-gray-600 mb-4">Pelatihan Komunikasi</p>
+                            <p class="text-gray-700 mb-6">Mengembangkan keterampilan komunikasi internal dan eksternal
+                                untuk
+                                efektivitas hubungan profesional.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certificate 2 -->
+                <div class="fade-in hover-card">
+                    <div class="bg-gray-100 rounded-xl shadow-md overflow-hidden h-full">
+                        <div class="h-48 bg-gradient-to-r from-green-500 to-green-700 flex items-center justify-center">
+                            <img src="assets/img/ser2_page-0001.jpg" alt="PKKMB Bandung"
+                                class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 text-gray-800">PKKMB Bandung</h3>
+                            <p class="text-gray-600 mb-4">Pengenalan Kehidupan Kampus</p>
+                            <p class="text-gray-700 mb-6">Program pengenalan kampus dan adaptasi lingkungan akademik di
+                                Bandung.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certificate 3 -->
+                <div class="fade-in hover-card">
+                    <div class="bg-gray-100 rounded-xl shadow-md overflow-hidden h-full">
+                        <div
+                            class="h-48 bg-gradient-to-r from-purple-500 to-purple-700 flex items-center justify-center">
+                            <img src="assets/img/ser3_page-0001.jpg" alt="Membangun Kompetensi dan Mental yang Kuat"
+                                class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 text-gray-800">Membangun Kompetensi dan Mental yang Kuat
+                            </h3>
+                            <p class="text-gray-600 mb-4">Persiapan Dunia Kerja</p>
+                            <p class="text-gray-700 mb-6">Mengembangkan kompetensi dan ketahanan mental dalam menghadapi
+                                persaingan dunia kerja.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certificate 4 -->
+                <div class="fade-in hover-card">
+                    <div class="bg-gray-100 rounded-xl shadow-md overflow-hidden h-full">
+                        <div class="h-48 bg-gradient-to-r from-red-500 to-red-700 flex items-center justify-center">
+                            <img src="assets/img/ser4_page-0001.jpg" alt="Peluang dan Tantangan Ekonomi Syariah 5.0"
+                                class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 text-gray-800">Peluang dan Tantangan Ekonomi Syariah 5.0
+                            </h3>
+                            <p class="text-gray-600 mb-4">Ekonomi Syariah</p>
+                            <p class="text-gray-700 mb-6">Memahami perkembangan ekonomi syariah di era digital dan
+                                peluang
+                                yang tersedia.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certificate 5 -->
+                <div class="fade-in hover-card">
+                    <div class="bg-gray-100 rounded-xl shadow-md overflow-hidden h-full">
+                        <div
+                            class="h-48 bg-gradient-to-r from-yellow-500 to-yellow-700 flex items-center justify-center">
+                            <img src="assets/img/ser6_page-0001.jpg" alt="Combining Creativity and Courage"
+                                class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 text-gray-800">Combining Creativity and Courage</h3>
+                            <p class="text-gray-600 mb-4">Budaya Kerja Inovatif</p>
+                            <p class="text-gray-700 mb-6">Membentuk budaya kerja inovatif melalui kombinasi kreativitas
+                                dan
+                                keberanian.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certificate 6 -->
+                <div class="fade-in hover-card">
+                    <div class="bg-gray-100 rounded-xl shadow-md overflow-hidden h-full">
+                        <div
+                            class="h-48 bg-gradient-to-r from-indigo-500 to-indigo-700 flex items-center justify-center">
+                            <img src="assets/img/ser7_page-0001.jpg" alt="Quantum of Change"
+                                class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 text-gray-800">Quantum of Change</h3>
+                            <p class="text-gray-600 mb-4">Manajemen Perubahan</p>
+                            <p class="text-gray-700 mb-6">Memahami dan mengelola perubahan dalam organisasi dan
+                                kehidupan
+                                profesional.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certificate 7 -->
+                <div class="fade-in hover-card">
+                    <div class="bg-gray-100 rounded-xl shadow-md overflow-hidden h-full">
+                        <div class="h-48 bg-gradient-to-r from-pink-500 to-pink-700 flex items-center justify-center">
+                            <img src="assets/img/ser8_page-0001.jpg" alt="Team Work Building"
+                                class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 text-gray-800">Team Work Building</h3>
+                            <p class="text-gray-600 mb-4">Pengembangan Tim</p>
+                            <p class="text-gray-700 mb-6">Membangun dan mengembangkan tim yang solid dan produktif untuk
+                                mencapai tujuan bersama.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certificate 8 -->
+                <div class="fade-in hover-card">
+                    <div class="bg-gray-100 rounded-xl shadow-md overflow-hidden h-full">
+                        <div class="h-48 bg-gradient-to-r from-teal-500 to-teal-700 flex items-center justify-center">
+                            <img src="assets/img/ser9_page-0001.jpg" alt="Expand Career with TOEIC"
+                                class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 text-gray-800">Expand Career with TOEIC</h3>
+                            <p class="text-gray-600 mb-4">Pengembangan Karir</p>
+                            <p class="text-gray-700 mb-6">Memanfaatkan tes TOEIC untuk memperluas peluang karir di
+                                tingkat
+                                internasional.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certificate 9 -->
+                <div class="fade-in hover-card">
+                    <div class="bg-gray-100 rounded-xl shadow-md overflow-hidden h-full">
+                        <div
+                            class="h-48 bg-gradient-to-r from-orange-500 to-orange-700 flex items-center justify-center">
+                            <img src="assets/img/ser11_page-0001.jpg" alt="Leadership & Creative Thinking"
+                                class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 text-gray-800">Leadership & Creative Thinking</h3>
+                            <p class="text-gray-600 mb-4">Kepemimpinan</p>
+                            <p class="text-gray-700 mb-6">Mengembangkan keterampilan kepemimpinan dan berpikir kreatif
+                                untuk
+                                pengambilan keputusan.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certificate 10 -->
+                <div class="fade-in hover-card">
+                    <div class="bg-gray-100 rounded-xl shadow-md overflow-hidden h-full">
+                        <div class="h-48 bg-gradient-to-r from-cyan-500 to-cyan-700 flex items-center justify-center">
+                            <img src="assets/img/ser12_page-0001.jpg" alt="PKKMB Tasikmalaya"
+                                class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 text-gray-800">PKKMB Tasikmalaya</h3>
+                            <p class="text-gray-600 mb-4">Pengenalan Kehidupan Kampus</p>
+                            <p class="text-gray-700 mb-6">Program pengenalan kampus dan adaptasi lingkungan akademik di
+                                Tasikmalaya.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certificate 11 -->
+                <div class="fade-in hover-card">
+                    <div class="bg-gray-100 rounded-xl shadow-md overflow-hidden h-full">
+                        <div class="h-48 bg-gradient-to-r from-lime-500 to-lime-700 flex items-center justify-center">
+                            <img src="assets/img/ser13_page-0001.jpg" alt="Critical Thinking & Problem Solving"
+                                class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 text-gray-800">Critical Thinking & Problem Solving</h3>
+                            <p class="text-gray-600 mb-4">Pengembangan Keterampilan</p>
+                            <p class="text-gray-700 mb-6">Strategi meningkatkan kemampuan berpikir kritis dan pemecahan
+                                masalah dalam pelayanan prima.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certificate 12 -->
+                <div class="fade-in hover-card">
+                    <div class="bg-gray-100 rounded-xl shadow-md overflow-hidden h-full">
+                        <div class="h-48 bg-gradient-to-r from-rose-500 to-rose-700 flex items-center justify-center">
+                            <img src="assets/img/ser14_page-0001.jpg" alt="Company Visit PT. Generasi Antariksa Persada"
+                                class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 text-gray-800">Company Visit PT. Generasi Antariksa
+                                Persada
+                            </h3>
+                            <p class="text-gray-600 mb-4">Kunjungan Industri</p>
+                            <p class="text-gray-700 mb-6">Studi lapangan dan pembelajaran langsung di perusahaan untuk
+                                memahami operasional bisnis.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Portfolio Video</h2>
+                <div class="w-20 h-1 bg-blue-600 mx-auto"></div>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Kumpulan video dokumentasi kegiatan dan wawancara yang
+                    telah
+                    saya buat</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Video 1 -->
+                <div class="fade-in hover-card">
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden h-full flex flex-col">
+                        <div class="relative h-56 bg-gradient-to-r from-blue-400 to-blue-600 flex items-center justify-center cursor-pointer"
+                            onclick="openModal('UEJEMH8913Y')">
+                            <!-- Thumbnail YouTube akan ditampilkan di sini -->
+                            <img src="https://img.youtube.com/vi/UEJEMH8913Y/hqdefault.jpg"
+                                alt="Tanya Jawab Seputar JMR Racing Bersama Aditya JMR"
+                                class="absolute inset-0 w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+                                <div
+                                    class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
+                                    <i class="fas fa-play text-white text-2xl"></i>
+                                </div>
+                            </div>
+                            <div
+                                class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                                <p class="text-white text-sm font-medium">Klik untuk menonton</p>
+                            </div>
+                        </div>
+                        <div class="p-6 flex-grow">
+                            <h3 class="text-xl font-bold mb-3 text-gray-800">Tanya Jawab Seputar JMR Racing Bersama
+                                Aditya
+                                JMR</h3>
+                            <p class="text-gray-700 mb-4">Wawancara eksklusif dengan Aditya JMR tentang perkembangan JMR
+                                Racing dan industri otomotif lokal.</p>
+                            <div class="flex items-center text-gray-600">
+                                <i class="far fa-clock mr-2"></i>
+                                <span class="text-sm">09:26 menit</span>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6">
+                            <button onclick="openModal('UEJEMH8913Y')"
+                                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 rounded-lg transition-colors duration-300">
+                                <i class="fas fa-play-circle mr-2"></i> Tonton Video
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 2 -->
+                <div class="fade-in hover-card">
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden h-full flex flex-col">
+                        <div class="relative h-56 bg-gradient-to-r from-green-400 to-green-600 flex items-center justify-center cursor-pointer"
+                            onclick="openModal('vIdW8ZfwFgg')">
+                            <!-- Thumbnail YouTube akan ditampilkan di sini -->
+                            <img src="https://img.youtube.com/vi/vIdW8ZfwFgg/hqdefault.jpg"
+                                alt="Vlog Jembatan Cirahong Bersama Trio Magang | Kabar Priangan"
+                                class="absolute inset-0 w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+                                <div
+                                    class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
+                                    <i class="fas fa-play text-white text-2xl"></i>
+                                </div>
+                            </div>
+                            <div
+                                class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                                <p class="text-white text-sm font-medium">Klik untuk menonton</p>
+                            </div>
+                        </div>
+                        <div class="p-6 flex-grow">
+                            <h3 class="text-xl font-bold mb-3 text-gray-800">Vlog Jembatan Cirahong Bersama Trio Magang
+                                |
+                                Kabar Priangan</h3>
+                            <p class="text-gray-700 mb-4">Petualangan seru bersama teman magang mengunjungi Jembatan
+                                Cirahong yang ikonik di Priangan.</p>
+                            <div class="flex items-center text-gray-600">
+                                <i class="far fa-clock mr-2"></i>
+                                <span class="text-sm">15:31 menit</span>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6">
+                            <button onclick="openModal('vIdW8ZfwFgg')"
+                                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 rounded-lg transition-colors duration-300">
+                                <i class="fas fa-play-circle mr-2"></i> Tonton Video
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 3 -->
+                <div class="fade-in hover-card">
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden h-full flex flex-col">
+                        <div class="relative h-56 bg-gradient-to-r from-purple-400 to-purple-600 flex items-center justify-center cursor-pointer"
+                            onclick="openModal('apocTACDgTY')">
+                            <!-- Thumbnail YouTube akan ditampilkan di sini -->
+                            <img src="https://img.youtube.com/vi/apocTACDgTY/hqdefault.jpg"
+                                alt="Aldi Taher Meriahkan Kegiatan Expo dan Job Fair di SMK Negeri 1 Tasikmalaya"
+                                class="absolute inset-0 w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+                                <div
+                                    class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
+                                    <i class="fas fa-play text-white text-2xl"></i>
+                                </div>
+                            </div>
+                            <div
+                                class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                                <p class="text-white text-sm font-medium">Klik untuk menonton</p>
+                            </div>
+                        </div>
+                        <div class="p-6 flex-grow">
+                            <h3 class="text-xl font-bold mb-3 text-gray-800">Aldi Taher Meriahkan Kegiatan Expo dan Job
+                                Fair
+                                di SMK Negeri 1 Tasikmalaya</h3>
+                            <p class="text-gray-700 mb-4">Momen spesial ketika Aldi Taher menghibur dengan lagu-lagu
+                                legendnya di acara sekolah.</p>
+                            <div class="flex items-center text-gray-600">
+                                <i class="far fa-clock mr-2"></i>
+                                <span class="text-sm">19:26 menit</span>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6">
+                            <button onclick="openModal('apocTACDgTY')"
+                                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 rounded-lg transition-colors duration-300">
+                                <i class="fas fa-play-circle mr-2"></i> Tonton Video
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Download CV Section -->
+    <section id="contact" class="py-16 bg-gradient-to-r from-blue-600 to-blue-800 text-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Hubungi Saya</h2>
+                <div class="w-20 h-1 bg-yellow-400 mx-auto"></div>
+                <p class="mt-4 max-w-2xl mx-auto">Saya terbuka untuk peluang karir, proyek kolaborasi, atau diskusi
+                    tentang pemasaran digital</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div class="fade-in">
+                    <h3 class="text-2xl font-bold mb-6">Informasi Kontak</h3>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-user text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Nama</h4>
+                                <p>Saepurrohman</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-graduation-cap text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Jurusan</h4>
+                                <p>Manajemen Pemasaran</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-envelope text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Email</h4>
+                                <p>saepurrohmansangali@gmail.com</p>
+                            </div>
+                        </div>
+
+                        <!-- WhatsApp Section -->
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fab fa-whatsapp text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">WhatsApp</h4>
+                                <p>0857 9926 6253</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-10">
+                        <h4 class="font-bold text-lg mb-4">Ikuti Saya</h4>
+                        <div class="flex space-x-4">
+                            <!-- TikTok -->
+                            <a href="https://www.tiktok.com/@saepurrohmannn?_r=1&_t=ZS-93eeillH8US" target="_blank"
+                                class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors duration-300">
+                                <i class="fab fa-tiktok"></i>
+                            </a>
+                            <!-- Instagram -->
+                            <a href="https://www.instagram.com/saepurrohmannnnnn?igsh=bTNram80NnpyNzY3" target="_blank"
+                                class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors duration-300">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fade-in">
+                    <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 md:p-8">
+                        <h3 class="text-2xl font-bold mb-6">Download CV</h3>
+                        <p class="mb-8">Unduh CV lengkap saya untuk informasi lebih detail tentang pendidikan,
+                            pengalaman, dan keterampilan yang saya miliki.</p>
+
+                        <div class="bg-white/20 rounded-lg p-6 mb-8">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-white/30 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-file-pdf text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg">CV Saepurrohman</h4>
+                                    <p class="text-sm">Format PDF - Terbaru</p>
+                                </div>
+                            </div>
+                            <p class="text-sm mb-6">CV ini berisi informasi lengkap tentang latar belakang pendidikan,
+                                pengalaman kerja di bidang CRM dan content writing, keterampilan, dan pencapaian saya.
+                            </p>
+                            <a href="assets/cv/CV.pdf" download
+                                class="inline-flex items-center bg-white text-blue-600 font-bold py-3 px-6 rounded-lg hover:bg-gray-100 transition-colors duration-300">
+                                <i class="fas fa-download mr-3"></i> Download CV (PDF)
+                            </a>
+                        </div>
+
+                        <div>
+                            <h4 class="font-bold text-lg mb-4">Atau kirim pesan</h4>
+                            <p class="mb-6">Jika Anda ingin berdiskusi tentang peluang kerja atau proyek kolaborasi,
+                                silakan hubungi saya melalui email atau WhatsApp.</p>
+                            <div class="flex flex-col sm:flex-row gap-4">
+                                <a href="mailto:saepurrohmansangali@gmail.com"
+                                    class="inline-flex items-center justify-center bg-yellow-500 text-blue-900 font-bold py-3 px-6 rounded-lg hover:bg-yellow-400 transition-colors duration-300">
+                                    <i class="fas fa-paper-plane mr-3"></i> Kirim Email
+                                </a>
+                                <a href="https://wa.me/6285799266253" target="_blank"
+                                    class="inline-flex items-center justify-center bg-green-500 text-white font-bold py-3 px-6 rounded-lg hover:bg-green-600 transition-colors duration-300">
+                                    <i class="fab fa-whatsapp mr-3"></i> Chat WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <h3 class="text-2xl font-bold gradient-text">Saepurrohman</h3>
+                    <p class="text-gray-400 mt-2">Marketing Enthusiast | Manajemen Pemasaran</p>
+                </div>
+
+                <div class="text-center md:text-right">
+                    <p class="text-gray-400">© 2025 Saepurrohman. All rights reserved.</p>
+                    <p class="text-gray-500 text-sm mt-2">Portofolio Pribadi - Siap untuk Peluang Karir di Bidang
+                        Pemasaran Digital</p>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-8 border-t border-gray-800 text-center text-gray-500 text-sm">
+                <p>Website ini dibuat dengan HTML, Tailwind CSS, dan JavaScript Vanilla</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal for YouTube Video -->
+    <div id="video-modal" class="modal-overlay">
+        <div class="bg-white rounded-xl w-11/12 md:w-3/4 lg:w-2/3 max-w-4xl overflow-hidden">
+            <div class="flex justify-between items-center p-4 border-b border-gray-200">
+                <h3 class="text-xl font-bold text-gray-800">Portfolio Video</h3>
+                <button id="close-modal" class="text-gray-500 hover:text-gray-800 text-2xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="p-4">
+                <div class="relative pb-[56.25%] h-0">
+                    <iframe id="video-frame" class="absolute top-0 left-0 w-full h-full rounded-lg" src=""
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>
