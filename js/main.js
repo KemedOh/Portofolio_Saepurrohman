@@ -147,3 +147,78 @@ document.querySelectorAll('a[href="assets/cv/Saepurrohman_CV.pdf"]').forEach(lin
         }
     });
 });
+
+let currentImageIndex = 0;
+const images = [
+    { src: 'assets/img/WhatsApp Image 2026-02-05 at 10.11.31 (1).jpeg', alt: 'Kegiatan Organisasi 1' },
+    { src: 'assets/img/WhatsApp Image 2026-02-05 at 10.11.31 (2).jpeg', alt: 'Kegiatan Organisasi 2' },
+    { src: 'assets/img/WhatsApp Image 2026-02-05 at 10.11.31.jpeg', alt: 'Kegiatan Organisasi 3' },
+    { src: 'assets/img/WhatsApp Image 2026-02-05 at 10.11.32 (1).jpeg', alt: 'Kegiatan Organisasi 4' },
+    { src: 'assets/img/WhatsApp Image 2026-02-05 at 10.11.32 (2).jpeg', alt: 'Kegiatan Organisasi 5' },
+    { src: 'assets/img/WhatsApp Image 2026-02-05 at 10.11.32.jpeg', alt: 'Kegiatan Organisasi 6' },
+    { src: 'assets/img/WhatsApp Image 2026-02-05 at 10.11.33.jpeg', alt: 'Kegiatan Organisasi 7' },
+    { src: 'assets/img/WhatsApp Image 2026-02-05 at 10.11.34.jpeg', alt: 'Kegiatan Organisasi 8' }
+];
+
+function openLightbox(src, alt) {
+    currentImageIndex = images.findIndex(img => img.src === src);
+    const lightbox = document.getElementById('lightboxModal');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+
+    lightboxImage.src = src;
+    lightboxCaption.textContent = alt;
+    lightbox.classList.remove('hidden');
+    lightbox.classList.add('flex');
+
+    // Prevent scrolling when lightbox is open
+    document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+    const lightbox = document.getElementById('lightboxModal');
+    lightbox.classList.remove('flex');
+    lightbox.classList.add('hidden');
+
+    // Restore scrolling
+    document.body.style.overflow = 'auto';
+}
+
+function nextImage() {
+    currentImageIndex = (currentImageIndex + 1) % images.length;
+    updateLightbox();
+}
+
+function prevImage() {
+    currentImageIndex = (currentImageIndex - 1 + images.length) % images.length;
+    updateLightbox();
+}
+
+function updateLightbox() {
+    const lightboxImage = document.getElementById('lightboxImage');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+
+    lightboxImage.src = images[currentImageIndex].src;
+    lightboxCaption.textContent = images[currentImageIndex].alt;
+}
+
+// Close lightbox with Escape key
+document.addEventListener('keydown', function (event) {
+    const lightbox = document.getElementById('lightboxModal');
+    if (!lightbox.classList.contains('hidden')) {
+        if (event.key === 'Escape') {
+            closeLightbox();
+        } else if (event.key === 'ArrowRight') {
+            nextImage();
+        } else if (event.key === 'ArrowLeft') {
+            prevImage();
+        }
+    }
+});
+
+// Close lightbox when clicking outside the image
+document.getElementById('lightboxModal').addEventListener('click', function (event) {
+    if (event.target === this) {
+        closeLightbox();
+    }
+});

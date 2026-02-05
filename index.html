@@ -863,6 +863,127 @@
             </div>
         </div>
     </section>
+    <!-- Gallery -->
+    <section id="gallery" class="py-16 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Gallery</h2>
+                <div class="w-20 h-1 bg-blue-600 mx-auto"></div>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Kumpulan Foto dokumentasi kegiatan yang
+                    telah
+                    saya lakukan</p>
+            </div>
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Photo 1 -->
+                    <div class="fade-in">
+                        <div
+                            class="overflow-hidden rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
+                            <img src="assets/img/WhatsApp Image 2026-02-05 at 10.11.31 (1).jpeg"
+                                alt="Kegiatan Organisasi 1"
+                                class="w-full h-64 object-cover hover:scale-105 transition-transform duration-500 cursor-pointer"
+                                onclick="openLightbox(this.src, 'Kegiatan Organisasi 1')">
+                        </div>
+                    </div>
+
+                    <!-- Photo 2 -->
+                    <div class="fade-in">
+                        <div
+                            class="overflow-hidden rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
+                            <img src="assets/img/WhatsApp Image 2026-02-05 at 10.11.31 (2).jpeg"
+                                alt="Kegiatan Organisasi 2"
+                                class="w-full h-64 object-cover hover:scale-105 transition-transform duration-500 cursor-pointer"
+                                onclick="openLightbox(this.src, 'Kegiatan Organisasi 2')">
+                        </div>
+                    </div>
+
+                    <!-- Photo 3 -->
+                    <div class="fade-in">
+                        <div
+                            class="overflow-hidden rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
+                            <img src="assets/img/WhatsApp Image 2026-02-05 at 10.11.31.jpeg" alt="Kegiatan Organisasi 3"
+                                class="w-full h-64 object-cover hover:scale-105 transition-transform duration-500 cursor-pointer"
+                                onclick="openLightbox(this.src, 'Kegiatan Organisasi 3')">
+                        </div>
+                    </div>
+
+                    <!-- Photo 4 -->
+                    <div class="fade-in">
+                        <div
+                            class="overflow-hidden rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
+                            <img src="assets/img/WhatsApp Image 2026-02-05 at 10.11.32 (1).jpeg"
+                                alt="Kegiatan Organisasi 4"
+                                class="w-full h-64 object-cover hover:scale-105 transition-transform duration-500 cursor-pointer"
+                                onclick="openLightbox(this.src, 'Kegiatan Organisasi 4')">
+                        </div>
+                    </div>
+
+                    <!-- Photo 5 -->
+                    <div class="fade-in">
+                        <div
+                            class="overflow-hidden rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
+                            <img src="assets/img/WhatsApp Image 2026-02-05 at 10.11.32 (2).jpeg"
+                                alt="Kegiatan Organisasi 5"
+                                class="w-full h-64 object-cover hover:scale-105 transition-transform duration-500 cursor-pointer"
+                                onclick="openLightbox(this.src, 'Kegiatan Organisasi 5')">
+                        </div>
+                    </div>
+
+                    <!-- Photo 6 -->
+                    <div class="fade-in">
+                        <div
+                            class="overflow-hidden rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
+                            <img src="assets/img/WhatsApp Image 2026-02-05 at 10.11.32.jpeg" alt="Kegiatan Organisasi 6"
+                                class="w-full h-64 object-cover hover:scale-105 transition-transform duration-500 cursor-pointer"
+                                onclick="openLightbox(this.src, 'Kegiatan Organisasi 6')">
+                        </div>
+                    </div>
+
+                    <!-- Photo 7 -->
+                    <div class="fade-in">
+                        <div
+                            class="overflow-hidden rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
+                            <img src="assets/img/WhatsApp Image 2026-02-05 at 10.11.33.jpeg" alt="Kegiatan Organisasi 7"
+                                class="w-full h-64 object-cover hover:scale-105 transition-transform duration-500 cursor-pointer"
+                                onclick="openLightbox(this.src, 'Kegiatan Organisasi 7')">
+                        </div>
+                    </div>
+
+                    <!-- Photo 8 -->
+                    <div class="fade-in">
+                        <div
+                            class="overflow-hidden rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
+                            <img src="assets/img/WhatsApp Image 2026-02-05 at 10.11.34.jpeg" alt="Kegiatan Organisasi 8"
+                                class="w-full h-64 object-cover hover:scale-105 transition-transform duration-500 cursor-pointer"
+                                onclick="openLightbox(this.src, 'Kegiatan Organisasi 8')">
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div id="lightboxModal" class="fixed inset-0 bg-black bg-opacity-90 z-50 hidden items-center justify-center p-4">
+        <div class="relative max-w-4xl w-full">
+            <button onclick="closeLightbox()"
+                class="absolute -top-12 right-0 text-white text-2xl hover:text-gray-300 transition-colors duration-300">
+                <i class="fas fa-times"></i> Tutup
+            </button>
+
+            <img id="lightboxImage" src="" alt="" class="w-full rounded-lg shadow-2xl">
+
+            <p id="lightboxCaption" class="text-white text-center mt-4 text-lg"></p>
+
+            <div class="flex justify-between mt-6">
+                <button onclick="prevImage()" class="text-white hover:text-gray-300 transition-colors duration-300">
+                    <i class="fas fa-chevron-left mr-2"></i> Sebelumnya
+                </button>
+                <button onclick="nextImage()" class="text-white hover:text-gray-300 transition-colors duration-300">
+                    Selanjutnya <i class="fas fa-chevron-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </div>
 
     <!-- Contact & Download CV Section -->
     <section id="contact" class="py-16 bg-gradient-to-r from-blue-600 to-blue-800 text-white">
